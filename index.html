@@ -1,0 +1,319 @@
+import React, { useState } from 'react';
+import { 
+  TrendingUp, 
+  Newspaper, 
+  ShieldAlert, 
+  ChevronDown, 
+  Target, 
+  BarChart3,
+  Globe,
+  Zap,
+  Eye,
+  Info,
+  Crown,
+  Gem,
+  Compass
+} from 'lucide-react';
+
+const App = () => {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  const slides = [
+    // Slide 0: Cover
+    {
+      type: 'cover',
+      title: "5351 鈺創 (Etron)",
+      subtitle: "2026 記憶體循環轉折點：籌碼與技術深度分析報告",
+      meta: "高盛 x 元大 雙刀流尊榮視角",
+      date: "2026 / 01 / 02",
+      price: "55.8 (+9.84%)",
+      tags: ["強力買進", "週期反轉", "主力鎖碼"]
+    },
+    // Slide 1: Media Literacy
+    {
+      type: 'content',
+      icon: <Eye className="text-amber-400" size={32} />,
+      title: "一、媒體識讀：誰在放煙霧彈？",
+      summary: "在籌碼戰中，新聞是主力的工具。學會分辨「真實趨勢」與「借力使力」是勝出的關鍵。",
+      items: [
+        {
+          label: "真實產業趨勢 (長線核心)",
+          title: "盧超群：DRAM 缺貨至 2027",
+          desc: "這不是畫大餅，而是 HBM 排擠效應下的結構性改變。11 月營收創 44 個月新高（年增 120%）是硬數據支撐。這條新聞具備長期參考價值，是法人的定心丸。",
+        },
+        {
+          label: "配合主力的題材 (短線催化)",
+          title: "美光財報激勵領漲",
+          desc: "外資（高盛、大摩）利用美光國際利多，在 1/2 點火漲停。這屬於「借勢操作」，利用散戶追高心理，讓股價脫離成本區，形成強勢上攻的心理暗示。",
+        }
+      ]
+    },
+    // Slide 2: Foreign Capital
+    {
+      type: 'stats',
+      icon: <Gem className="text-amber-500" size={32} />,
+      title: "二、籌碼剖析：外資雙塔佈局",
+      summary: "外資在 40-42 元區間進行了長達 3 個月的戰略性建倉，目前的漲停僅是獲利的起點。",
+      data: [
+        { 
+          name: "美商高盛 (Goldman Sachs)", 
+          stat: "40,994 張", 
+          cost: "41.6", 
+          logic: "超級循環確認。目前的漲幅僅約 35%，法人的目標通常是翻倍。今天的漲停是為了迫使空手者在更高位接盤。" 
+        },
+        { 
+          name: "摩根大通 (JP Morgan)", 
+          stat: "20,103 張", 
+          cost: "41.48", 
+          logic: "與高盛同步鎖碼。外資持股比由 8% 翻倍至 17.81%，顯示這是集團式的策略性買進而非短線當沖。" 
+        }
+      ]
+    },
+    // Slide 3: Local Main Force
+    {
+      type: 'stats',
+      icon: <Zap className="text-yellow-400" size={32} />,
+      title: "三、內資主力：地方剽悍勢力",
+      summary: "外資負責建倉鎖碼，內資負責點火拉抬。當這兩種力量匯集，股價波動會劇烈放大。",
+      data: [
+        { 
+          name: "永昌-小港 (高雄幫)", 
+          stat: "2,860 張", 
+          logic: "典型的地方主力，操作風格極其剽悍。進場通常代表波段急拉的開始。" 
+        },
+        { 
+          name: "港商野村 (Smart Money)", 
+          stat: "2,561 張", 
+          logic: "常代表「聰明的內資」或假外資。野村的介入通常意味著短中線趨勢已經確立。" 
+        }
+      ],
+      comment: "八大官股在 12/31 回檔時低接守盤，顯示國家隊亦看好底部支撐。"
+    },
+    // Slide 4: Technical Analysis
+    {
+      type: 'tech',
+      icon: <Compass className="text-amber-300" size={32} />,
+      title: "四、技術診斷：突破後的乖離",
+      items: [
+        { label: "攻擊訊號", val: "帶量突破歷史頸線", detail: "3.3 萬張成交量，實體紅棒封死，上方已無套牢壓力。" },
+        { label: "均線結構", val: "多頭發散排列", detail: "5, 10, 20, 60MA 全數向上，支撐力道極強。" },
+        { label: "乖離風險", val: "20MA 乖離率 > 25%", detail: "技術指標已進入超買區，隨時可能出現 5-10% 的回馬槍洗盤。" }
+      ]
+    },
+    // Slide 5: Strategy
+    {
+      type: 'strategy',
+      icon: <Target className="text-amber-500" size={32} />,
+      title: "五、實戰指令：雙刀流對策",
+      scenarios: [
+        {
+          title: "情境 A：強勢開高震盪 (70%)",
+          desc: "不要追高（漲幅 > 5% 不追）。觀察 53.5 - 54.5 元的回測，若站穩則是極佳的加碼點。",
+          action: "尋求回測支撐買進"
+        },
+        {
+          title: "情境 B：直接跳空鎖死 (30%)",
+          desc: "代表主力急於拉抬。此時應持股續抱，除非爆出天量或漲停打開不回補再行減碼。",
+          action: "持股續抱，目標翻倍"
+        }
+      ]
+    },
+    // Slide 6: Summary
+    {
+      type: 'summary',
+      title: "最終指令：看大做小",
+      pros: ["營收翻倍強勢基本面", "高盛摩根大通重倉鎖碼", "創高無壓，趨勢向上"],
+      cons: ["短線正乖離過大", "融資單微增，籌碼略顯雜亂"],
+      motto: "「拉回是買點，盯緊十日線。只要週期不變，波動皆是機會。」"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#050505] text-slate-100 font-sans selection:bg-amber-500/30 overflow-x-hidden">
+      {/* Premium Top Bar */}
+      <div className="sticky top-0 bg-black/90 backdrop-blur-2xl border-b border-amber-900/30 p-5 flex justify-between items-center z-50 shadow-2xl">
+        <div className="flex items-center gap-3">
+          <Crown size={24} className="text-amber-500" />
+          <span className="text-xs font-black tracking-[0.3em] text-amber-500 uppercase">Private Wealth Analysis</span>
+        </div>
+        <div className="text-xs font-mono font-bold text-amber-600/60 bg-amber-950/30 px-3 py-1 rounded-full border border-amber-900/20">SLIDE 0{activeSlide + 1}</div>
+      </div>
+
+      <div className="max-w-lg mx-auto px-6 py-12 space-y-16">
+        {slides.map((slide, index) => (
+          <div 
+            key={index}
+            className={`transition-all duration-1000 transform ${index === activeSlide ? 'opacity-100 translate-y-0 scale-100' : 'opacity-10 translate-y-20 scale-95 blur-sm'}`}
+            onClick={() => setActiveSlide(index)}
+          >
+            {slide.type === 'cover' && (
+              <div className="relative group">
+                {/* Golden Glow Effect */}
+                <div className="absolute -inset-1.5 bg-gradient-to-r from-amber-600 via-yellow-400 to-amber-600 rounded-[3rem] blur-xl opacity-20 group-hover:opacity-40 transition duration-1000 animate-pulse"></div>
+                <div className="relative bg-[#0a0a0a] border-2 border-amber-900/30 rounded-[3rem] p-12 flex flex-col items-center text-center shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                  <div className="flex gap-3 mb-8">
+                    {slide.tags.map(t => <span key={t} className="text-[11px] font-bold bg-amber-950/40 border border-amber-700/30 px-3 py-1 rounded-full text-amber-400">{t}</span>)}
+                  </div>
+                  <h1 className="text-6xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-amber-400 to-amber-600 mb-6">{slide.title}</h1>
+                  <p className="text-slate-400 text-lg mb-12 leading-relaxed font-medium">{slide.subtitle}</p>
+                  <div className="w-full bg-gradient-to-b from-amber-950/20 to-black border border-amber-800/20 p-8 rounded-[2rem] shadow-inner">
+                    <div className="text-xs text-amber-600 font-black mb-2 uppercase tracking-widest">{slide.meta}</div>
+                    <div className="text-5xl font-mono font-black text-red-500 drop-shadow-[0_0_20px_rgba(239,68,68,0.6)]">{slide.price}</div>
+                    <div className="text-xs text-slate-500 mt-4 font-bold tracking-widest">{slide.date}</div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {slide.type === 'content' && (
+              <div className="bg-[#0c0c0c] border border-amber-900/20 rounded-[3rem] p-10 shadow-2xl relative">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/5 rounded-full blur-3xl"></div>
+                <div className="flex items-center gap-5 mb-10">
+                  <div className="p-4 bg-amber-500/10 rounded-2xl border border-amber-500/30 shadow-[0_0_20px_rgba(245,158,11,0.1)]">{slide.icon}</div>
+                  <h2 className="text-3xl font-black tracking-tight text-amber-100">{slide.title}</h2>
+                </div>
+                <p className="text-lg text-slate-400 mb-10 italic leading-relaxed font-medium bg-white/5 p-5 rounded-2xl border-l-4 border-amber-500">"{slide.summary}"</p>
+                <div className="space-y-10">
+                  {slide.items.map((item, i) => (
+                    <div key={i} className="relative pl-8">
+                      <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-amber-500 to-transparent rounded-full"></div>
+                      <div className="flex items-center gap-2 mb-3">
+                        <span className="text-xs font-black text-amber-500 uppercase tracking-widest bg-amber-950/40 px-3 py-1 rounded-md">{item.label}</span>
+                      </div>
+                      <h3 className="text-2xl font-black text-white mb-3 tracking-wide">{item.title}</h3>
+                      <p className="text-lg text-slate-300 leading-relaxed font-bold">{item.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {slide.type === 'stats' && (
+              <div className="bg-[#0c0c0c] border border-amber-900/20 rounded-[3rem] p-10 shadow-2xl relative overflow-hidden">
+                <div className="absolute -bottom-10 -right-10 p-8 opacity-[0.03] text-amber-500">
+                  <BarChart3 size={200} />
+                </div>
+                <div className="flex items-center gap-5 mb-10">
+                  <div className="p-4 bg-amber-500/10 rounded-2xl border border-amber-500/30">{slide.icon}</div>
+                  <h2 className="text-3xl font-black tracking-tight text-amber-100">{slide.title}</h2>
+                </div>
+                <p className="text-lg text-slate-400 mb-10 leading-relaxed font-medium">{slide.summary}</p>
+                <div className="space-y-12">
+                  {slide.data.map((item, i) => (
+                    <div key={i} className="group relative">
+                      <div className="flex justify-between items-end mb-4">
+                        <span className="text-2xl font-black text-amber-100">{item.name}</span>
+                        <span className="text-3xl font-mono font-black text-amber-500 tracking-tighter drop-shadow-lg">+{item.stat}</span>
+                      </div>
+                      <div className="inline-block text-[11px] bg-white/10 text-slate-300 px-3 py-1 rounded-md mb-4 font-mono font-bold tracking-widest">COST BASIS: {item.cost || 'STRATEGIC'}</div>
+                      <div className="bg-black/50 p-6 rounded-2xl text-lg text-slate-300 leading-relaxed font-bold border border-white/5 group-hover:border-amber-500/30 transition-all duration-500">
+                        {item.logic}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                {slide.comment && (
+                  <div className="mt-10 pt-8 border-t border-amber-900/30 flex gap-4 items-start">
+                    <Info size={24} className="text-amber-500 shrink-0" />
+                    <p className="text-sm text-amber-500/90 font-bold italic leading-relaxed">{slide.comment}</p>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {slide.type === 'tech' && (
+              <div className="bg-[#0c0c0c] border border-amber-900/20 rounded-[3rem] p-10 shadow-2xl">
+                <div className="flex items-center gap-5 mb-10">
+                  <div className="p-4 bg-amber-500/10 rounded-2xl border border-amber-500/30">{slide.icon}</div>
+                  <h2 className="text-3xl font-black tracking-tight text-amber-100">{slide.title}</h2>
+                </div>
+                <div className="space-y-6">
+                  {slide.items.map((item, i) => (
+                    <div key={i} className="bg-gradient-to-r from-black to-[#1a1a1a] border border-white/5 p-6 rounded-[1.5rem] shadow-xl">
+                      <div className="flex justify-between mb-3 border-b border-white/5 pb-2">
+                        <span className="text-sm text-amber-600 font-black uppercase tracking-widest">{item.label}</span>
+                        <span className="text-xl font-black text-amber-400">{item.val}</span>
+                      </div>
+                      <p className="text-lg text-slate-300 leading-relaxed font-bold">{item.detail}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {slide.type === 'strategy' && (
+              <div className="bg-[#0c0c0c] border-2 border-amber-500/20 rounded-[3rem] p-10 shadow-2xl">
+                <div className="flex items-center gap-5 mb-10">
+                  <div className="p-4 bg-amber-500/10 rounded-2xl border border-amber-500/30">{slide.icon}</div>
+                  <h2 className="text-3xl font-black tracking-tight text-amber-100">{slide.title}</h2>
+                </div>
+                <div className="space-y-8">
+                  {slide.scenarios.map((scen, i) => (
+                    <div key={i} className="p-8 bg-amber-500/5 rounded-[2rem] border border-amber-500/10 relative overflow-hidden">
+                      <div className="absolute top-0 left-0 w-2 h-full bg-amber-500"></div>
+                      <div className="flex items-center gap-3 mb-4">
+                        <h3 className="text-2xl font-black text-amber-300">{scen.title}</h3>
+                      </div>
+                      <p className="text-lg text-slate-300 mb-8 leading-relaxed font-bold">{scen.desc}</p>
+                      <div className="flex items-center justify-between bg-black/60 p-5 rounded-xl border border-amber-500/30">
+                        <span className="text-xs text-amber-600 font-black uppercase tracking-[0.2em]">操作建議</span>
+                        <span className="text-lg font-black text-amber-400 tracking-wide">{scen.action}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {slide.type === 'summary' && (
+              <div className="bg-gradient-to-br from-amber-50 via-white to-amber-100 rounded-[3.5rem] p-12 text-slate-900 text-center shadow-[0_30px_60px_rgba(245,158,11,0.3)] overflow-hidden relative border-[6px] border-amber-600/20">
+                <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-amber-400 via-yellow-200 to-amber-400"></div>
+                <Crown className="mx-auto text-amber-600 mb-8 animate-bounce" size={72} />
+                <h2 className="text-4xl font-black tracking-tighter mb-10 text-slate-900">最終指令：看大做小</h2>
+                <div className="grid grid-cols-1 gap-10 text-left mb-12">
+                  <div className="space-y-5">
+                    <h3 className="text-xs font-black text-emerald-700 uppercase tracking-[0.3em] flex items-center gap-3">
+                      優勢佈局 PROS <div className="h-0.5 flex-1 bg-emerald-200/50"></div>
+                    </h3>
+                    <ul className="text-lg space-y-4 font-black text-slate-800">
+                      {slide.pros.map((p, i) => <li key={i} className="flex gap-3 leading-snug"><span>•</span> {p}</li>)}
+                    </ul>
+                  </div>
+                  <div className="space-y-5">
+                    <h3 className="text-xs font-black text-red-700 uppercase tracking-[0.3em] flex items-center gap-3">
+                      風險控管 CONS <div className="h-0.5 flex-1 bg-red-200/50"></div>
+                    </h3>
+                    <ul className="text-lg space-y-4 font-black text-slate-800">
+                      {slide.cons.map((c, i) => <li key={i} className="flex gap-3 leading-snug"><span>•</span> {c}</li>)}
+                    </ul>
+                  </div>
+                </div>
+                <div className="bg-[#050505] p-8 rounded-[2rem] shadow-2xl transform hover:scale-105 transition-transform duration-500">
+                  <p className="text-xl font-black text-amber-400 leading-relaxed italic tracking-wide">"{slide.motto}"</p>
+                </div>
+                <button 
+                  onClick={() => setActiveSlide(0)}
+                  className="mt-12 text-amber-800 text-sm font-black uppercase tracking-[0.2em] flex items-center gap-3 mx-auto hover:text-amber-600 transition-colors"
+                >
+                  <ChevronDown className="rotate-180" size={20} /> 返回標題首頁
+                </button>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* Luxury Navigation Dots */}
+      <div className="fixed bottom-8 left-0 right-0 flex justify-center gap-2 z-50">
+        {slides.map((_, i) => (
+          <div 
+            key={i} 
+            className={`h-1.5 rounded-full transition-all duration-700 shadow-lg ${i === activeSlide ? 'w-16 bg-gradient-to-r from-amber-600 to-amber-400' : 'w-3 bg-slate-800'}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default App;
